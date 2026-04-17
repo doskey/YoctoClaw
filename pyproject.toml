@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yoctoclaw"
+version = "0.1.0"
+description = "Personal AI Agent CLI in ~1600 lines of Python, Unix pipe-native"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.42.0",
+    "openai>=1.0.0",
+    "pyyaml>=6.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+yc = "yoctoclaw.main:cli"
+yoctoclaw = "yoctoclaw.main:cli"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "pytest-mock>=3.14",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-PyYAML>=2024.1.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["yoctoclaw"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"yoctoclaw/defaults/SOUL.md" = "yoctoclaw/defaults/SOUL.md"
+"yoctoclaw/defaults/TOOLS.md" = "yoctoclaw/defaults/TOOLS.md"
+"yoctoclaw/defaults/USER.md" = "yoctoclaw/defaults/USER.md"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
